@@ -1,0 +1,122 @@
+{
+  "name": "ProductoMaster",
+  "type": "object",
+  "properties": {
+    "nombre": {
+      "type": "string",
+      "title": "Nombre del producto"
+    },
+    "codigo": {
+      "type": "string",
+      "title": "C\u00f3digo de producto"
+    },
+    "cantidad": {
+      "type": "number",
+      "title": "Cantidad"
+    },
+    "etapa": {
+      "type": "string",
+      "title": "Etapa"
+    },
+    "unidad": {
+      "type": "string",
+      "title": "Unidad"
+    },
+    "partida": {
+      "type": "string",
+      "title": "Partida"
+    },
+    "vencimiento": {
+      "type": "string",
+      "title": "Vencimiento"
+    },
+    "fabricante": {
+      "type": "string",
+      "title": "Fabricante"
+    },
+    "insumos": {
+      "type": "array",
+      "title": "Composici\u00f3n",
+      "items": {
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "type": "string",
+            "title": "N\u00famero de insumo"
+          },
+          "insumo": {
+            "type": "string",
+            "title": "Insumo"
+          },
+          "um": {
+            "type": "string",
+            "title": "Unidad abreviada"
+          },
+          "factor": {
+            "type": "number",
+            "title": "Factor por unidad de producto"
+          },
+          "analisis": {
+            "type": "string",
+            "title": "Lote / an\u00e1lisis"
+          },
+          "vencimiento": {
+            "type": "string",
+            "title": "Vencimiento"
+          },
+          "stock": {
+            "type": "number",
+            "title": "Stock"
+          },
+          "dp": {
+            "type": "string",
+            "title": "Dep\u00f3sito"
+          },
+          "tipo": {
+            "type": "string",
+            "title": "Tipo"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "nombre"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

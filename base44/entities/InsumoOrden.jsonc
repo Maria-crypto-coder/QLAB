@@ -1,0 +1,118 @@
+{
+  "name": "InsumoOrden",
+  "type": "object",
+  "properties": {
+    "orden": {
+      "type": "number",
+      "title": "Orden"
+    },
+    "seq": {
+      "type": "number",
+      "title": "Orden de fila"
+    },
+    "codigo": {
+      "type": "string",
+      "title": "C\u00f3digo"
+    },
+    "insumo": {
+      "type": "string",
+      "title": "Insumo"
+    },
+    "analisis": {
+      "type": "string",
+      "title": "An\u00e1lisis"
+    },
+    "partida": {
+      "type": "string",
+      "title": "Partida"
+    },
+    "vto": {
+      "type": "string",
+      "title": "Vencimiento"
+    },
+    "teorica": {
+      "type": "number",
+      "title": "Cantidad te\u00f3rica"
+    },
+    "ajuste": {
+      "type": "number",
+      "title": "Ajuste"
+    },
+    "requerida": {
+      "type": "number",
+      "title": "Cantidad requerida"
+    },
+    "um": {
+      "type": "string",
+      "title": "Unidad de medida"
+    },
+    "utilizada": {
+      "type": "number",
+      "title": "Utilizada"
+    },
+    "adicional": {
+      "type": "number",
+      "title": "Adicional"
+    },
+    "devuelta": {
+      "type": "number",
+      "title": "Devuelta"
+    },
+    "descarte": {
+      "type": "number",
+      "title": "Descarte"
+    },
+    "disponible": {
+      "type": "number",
+      "title": "Disponible"
+    },
+    "stock": {
+      "type": "number",
+      "title": "Stock"
+    },
+    "dp": {
+      "type": "string",
+      "title": "Dep\u00f3sito"
+    }
+  },
+  "required": [
+    "orden",
+    "codigo"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
